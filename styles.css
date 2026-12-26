@@ -40,9 +40,9 @@ ol{display:grid;grid-template-columns:1fr 1fr;gap:44px clamp(28px,4vw,56px)}ol p
 form label,legend{display:block;font-weight:600;margin-bottom:10px;padding:0}fieldset{border:0;margin:0 0 28px;padding:0}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{margin:0;position:relative;font-weight:500}.chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
 .chips span{display:flex;align-items:center;min-height:48px;padding:0 18px;background:#fff;border:1px solid #8396a9;border-radius:var(--r);transition:background .2s,color .2s}.chips label:hover span{border-color:var(--ink)}.chips :checked+span{background:var(--ink);border-color:var(--ink);color:#fff}.chips :focus-visible+span{outline:3px solid var(--deep);outline-offset:3px}
-textarea,select,input[type=text]{display:block;width:100%;border:1px solid #8396a9;border-radius:var(--r);background:#fff;color:var(--ink);font:17px/1.45 "Hanken Grotesk",system-ui,sans-serif;padding:14px 16px}textarea{resize:vertical}select,input[type=text]{height:54px}
+textarea,select,input[type=text],input[type=tel]{display:block;width:100%;border:1px solid #8396a9;border-radius:var(--r);background:#fff;color:var(--ink);font:17px/1.45 "Hanken Grotesk",system-ui,sans-serif;padding:14px 16px}textarea{resize:vertical}select,input[type=text],input[type=tel]{height:54px}
 .help{font-size:16px;color:var(--soft);margin:10px 0 26px}.safe{background:#fff;border-radius:var(--r);padding:16px 18px;margin:0 0 26px;font-size:16px}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:26px}
+#medidas{align-items:end}.datos{margin-bottom:0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:26px}
 form .ok{display:flex;gap:12px;font-weight:400;font-size:16px;align-items:flex-start;margin:0}.ok input{width:24px;height:24px;flex:none;margin:0;accent-color:var(--ink)}
 .err{min-height:28px;margin:10px 0;font-weight:600;color:#a3261f}
 .done{background:#fff;border-radius:var(--r);padding:28px;margin-top:24px}.done p{margin:12px 0 20px}#msg{white-space:pre-line;overflow-wrap:anywhere}.done .btn+p{margin-bottom:0;color:var(--soft)}
