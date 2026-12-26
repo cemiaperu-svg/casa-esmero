@@ -2,24 +2,9 @@
 const WHATSAPP = '51941987041';
 const $ = id => document.getElementById(id);
 const all = q => [...document.querySelectorAll(q)];
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const names = {}, first = {};
-all('.svc').forEach(a => {
-  names[a.id] = a.querySelector('h3').textContent;
-  first[a.id] = { text: a.querySelector('.lead').textContent, job: a.querySelector('li').textContent };
-});
-names.otro = 'Otro trabajo';
-first.otro = { text: 'Jardín, terraza o lo que haga falta. Descríbelo con tus palabras.', job: 'El que nos describas' };
+const names = {};
+all('.svc').forEach(d => { names[d.id] = d.querySelector('h3').textContent; });
 
-// La casa: al tocar una habitación se enciende la luz y se marca el servicio.
-const rooms = all('.room');
-function light(key) {
-  rooms.forEach(r => r.setAttribute('aria-pressed', r.dataset.s === key));
-  document.querySelector('.house').classList.add('chosen');
-  $('f-serv').textContent = names[key];
-  $('f-det').textContent = first[key].job;
-  $('f-use').setAttribute('href', '#r-' + (key === 'otro' ? 'terraza' : key));
-}
 const ayudas = {
   limpieza: 'número de ambientes, materiales delicados y si hay mascotas',
   electricidad: 'qué falla, desde cuándo y si afecta a toda la casa',
@@ -43,18 +28,7 @@ function check(key) {
   $('done').hidden = true;
   hints();
 }
-rooms.forEach(r => r.addEventListener('click', () => {
-  const key = r.dataset.s;
-  light(key);
-  const p = $('pick');
-  p.replaceChildren(first[key].text + ' ');
-  const a = document.createElement('a');
-  a.href = key === 'otro' ? '#pedir' : '#' + key;
-  a.textContent = key === 'otro' ? 'Contar qué necesito' : 'Ver ' + names[key].toLowerCase();
-  if (key === 'otro') a.addEventListener('click', () => check(key));
-  p.append(a);
-}));
-all('[data-pick]').forEach(a => a.addEventListener('click', () => { check(a.dataset.pick); light(a.dataset.pick); }));
+all('[data-pick]').forEach(a => a.addEventListener('click', () => check(a.dataset.pick)));
 
 // La solicitud: arma el mensaje y lo abre en WhatsApp. La página no guarda datos.
 $('form').addEventListener('submit', e => {
@@ -81,13 +55,11 @@ $('form').addEventListener('submit', e => {
 $('form').addEventListener('input', () => { $('done').hidden = true; $('err').textContent = ''; hints(); });
 hints();
 
-// Entradas al desplazarse. Sin script o con movimiento reducido, todo se ve igual.
-if (!calm && 'IntersectionObserver' in window) {
-  const items = all('.sechead>*,.svc .pic,.svc .txt>*,.other>*,.visit .two>div>*,.ficha,.process h2,.process li,.faq h2,.faq details,.ask .two>div>*,.ask form>*:not(.done):not(.err),footer .wrap>*');
-  const seen = new IntersectionObserver(es => {
-    let n = 0;
-    es.forEach(x => { if (x.isIntersecting) { x.target.style.transitionDelay = Math.min(n++ * 70, 350) + 'ms'; x.target.classList.add('in'); seen.unobserve(x.target); } });
-  }, { rootMargin: '0px 0px -6% 0px' });
-  items.forEach(i => { i.classList.add('rise'); seen.observe(i); });
-}
+// Menú en pantallas pequeñas.
+const menu = $('menu'), nav = $('nav');
+function abrir(si) { menu.setAttribute('aria-expanded', si); nav.classList.toggle('open', si); }
+menu.addEventListener('click', () => abrir(menu.getAttribute('aria-expanded') !== 'true'));
+nav.addEventListener('click', e => { if (e.target.closest('a')) abrir(false); });
+document.addEventListener('click', e => { if (!e.target.closest('.top')) abrir(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { abrir(false); menu.focus(); } });
 }
